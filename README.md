@@ -1,38 +1,66 @@
-# Jellyfin Retro Players
+<h1 align="center">Jellyfin Retro Players</h1>
 
-Retro hi-fi skins for Jellyfin's music player: car radio, cassette deck, reel-to-reel, turntable, CD, amplifier, tube amp, studio rack and more, each with its own buttons, knobs and a built-in 10-band equalizer.
+<p align="center"><b>Turn Jellyfin's music player into a real hi-fi.</b><br>
+Ten hand-drawn retro devices that move with your music, with lyrics, a 3D album sleeve and a 10-band equalizer.</p>
 
-> Status: early preview. The skins work; the plugin package is being tested.
+<p align="center"><img src="screenshots/tubes.jpg" width="820" alt="Tube amplifier skin"></p>
 
-## What it does
-- Replaces the look of the **Now Playing** page in the Jellyfin web client with a retro device.
-- Every skin animates with the music (VU meters, spectrum, reels, tubes).
-- 10-band equalizer, bass, treble, balance and a night mode, applied to what you hear.
-- Album art as a 3D sleeve you can turn, with the queue on the back.
-- Interface in English, Catalan, Spanish, French, German, Italian and Portuguese.
-- No external requests: everything runs in your browser.
+<p align="center">
+<b>Lightweight:</b> one 0.5 MB script · no external requests · no setup
+</p>
 
-## Install (plugin repository)
-1. In Jellyfin: **Dashboard → Plugins → Repositories → +**
-2. Name: `Retro Players` · URL:
-   `https://raw.githubusercontent.com/rudydakar/jellyfin-retro-players/main/manifest.json`
-3. **Catalog → Retro Players → Install**, then restart Jellyfin.
-4. Open the web client, play some music and open the Now Playing page. Press **Ctrl+F5** the first time.
+---
 
-If your Jellyfin web files are read-only (some Docker images), the plugin can't add its script by itself; see *Manual install*.
+## The players
 
-## Manual install
-Load `Jellyfin.Plugin.RetroPlayers/Web/retro-players.js` in the web client with any script-injection plugin, or add it to `index.html`:
+| | |
+|:-:|:-:|
+| <img src="screenshots/car-stereo.jpg" width="400"><br>**Car stereo** | <img src="screenshots/cassette.jpg" width="400"><br>**Cassette deck** |
+| <img src="screenshots/black-deck.jpg" width="400"><br>**Black deck** | <img src="screenshots/reel-to-reel.jpg" width="400"><br>**Reel-to-reel** |
+| <img src="screenshots/turntable.jpg" width="400"><br>**Turntable** | <img src="screenshots/compact-disc.jpg" width="400"><br>**Compact disc** |
+| <img src="screenshots/amplifier.jpg" width="400"><br>**Amplifier** | <img src="screenshots/tubes.jpg" width="400"><br>**Tube amplifier** |
+| <img src="screenshots/rack.jpg" width="400"><br>**Studio rack** | <img src="screenshots/pocket-player.jpg" width="400"><br>**Pocket player** |
+
+Most players come in several finishes (silver, black, gold, copper…) and every one can be recoloured.
+
+## Features
+
+- 🎚️ **Moves with the music** — VU meters, spectrum analyzers, spinning reels, glowing tubes.
+- 🎛️ **10-band equalizer** with bass, treble, balance, night mode and presets (Rock, Pop, Jazz, Classical, Vocal…). It changes what you hear, not just the picture.
+- 🎤 **Lyrics** — when Jellyfin has lyrics for a song, they scroll in time with it. Click a line to jump there.
+- 💿 **3D album sleeve** — the cover sits on a stand; turn it to see the back.
+- ▶️ **Opens by itself** — start a song and the player appears.
+- 🌍 **7 languages** — English, Catalan, Spanish, French, German, Italian, Portuguese.
+- 🪶 **Tiny and private** — a single 0.5 MB file. Nothing is downloaded from anywhere else and nothing is sent anywhere.
+
+## Install
+
+1. In Jellyfin, go to **Dashboard → Plugins → Repositories** and press **+**.
+2. Name: `Retro Players`. URL:
+   ```
+   https://raw.githubusercontent.com/rudydakar/jellyfin-retro-players/main/manifest.json
+   ```
+3. Open **Catalog → Retro Players → Install** and restart Jellyfin.
+4. Open Jellyfin in your browser and press **Ctrl+F5** once. Play some music.
+
+> If your Jellyfin web files are read-only (some Docker images), the plugin can't add itself to the page. Use the manual install below.
+
+### Manual install
+
+Load `Jellyfin.Plugin.RetroPlayers/Web/retro-players.js` with any script-injection plugin, or add it to Jellyfin's `index.html`:
+
 ```html
 <script src="retro-players.js" defer></script>
 ```
 
 ## Build
-Requires the .NET SDK (8.0 for Jellyfin 10.9/10.10).
+
+GitHub builds the plugin automatically (see **Actions**). To build it yourself you need the .NET 8 SDK:
+
 ```
 dotnet build Jellyfin.Plugin.RetroPlayers -c Release
 ```
-Copy the resulting `Jellyfin.Plugin.RetroPlayers.dll` into a folder inside Jellyfin's `plugins` directory and restart.
 
 ## License
-GPL-3.0. Skins are original drawings; no brand names or logos.
+
+GPL-3.0. All devices are original drawings, with no real brand names or logos.
