@@ -23,7 +23,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Build
         run: dotnet build Jellyfin.Plugin.RetroPlayers -c Release -o out -p:AssemblyVersion=${{ inputs.version }} -p:FileVersion=${{ inputs.version }}
@@ -54,7 +54,7 @@ jobs:
           v = {
             "version": os.environ["VERSION"],
             "changelog": os.environ["CHANGELOG"],
-            "targetAbi": "10.10.0.0",
+            "targetAbi": "12.1.0.0",
             "sourceUrl": os.environ["URL"],
             "checksum": os.environ["MD5"],
             "timestamp": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
