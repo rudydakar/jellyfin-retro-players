@@ -1,7 +1,7 @@
 <h1 align="center">Jellyfin Retro Players</h1>
 
 <p align="center"><b>Turn Jellyfin's music player into a real hi-fi.</b><br>
-Ten hand-drawn retro devices that move with your music, with lyrics, a 3D album sleeve and a 10-band equalizer.</p>
+Ten retro devices that move with your music, with lyrics, a 3D album sleeve and a 10-band equalizer.</p>
 
 <p align="center"><img src="screenshots/tubes.jpg" width="820" alt="Tube amplifier skin"></p>
 
