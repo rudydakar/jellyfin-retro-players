@@ -35,6 +35,8 @@ Most players come in several finishes (silver, black, gold, copper…) and every
 
 ## Install
 
+Requires Jellyfin 12.1 or newer.
+
 1. In Jellyfin, go to **Dashboard → Plugins → Repositories** and press **+**.
 2. Name: `Retro Players`. URL:
    ```
@@ -55,7 +57,7 @@ Load `Jellyfin.Plugin.RetroPlayers/Web/retro-players.js` with any script-injecti
 
 ## Build
 
-GitHub builds the plugin automatically (see **Actions**). To build it yourself you need the .NET 8 SDK:
+GitHub builds the plugin automatically (see **Actions**). To build it yourself you need the .NET 10 SDK:
 
 ```
 dotnet build Jellyfin.Plugin.RetroPlayers -c Release
