@@ -8,6 +8,7 @@ Ten retro devices that move with your music, with lyrics, a 3D album sleeve and 
 <p align="center">
 <b>Lightweight:</b> one 0.5 MB script · no external requests · no setup
 </p>
+<p align="center"><sub>Built with AI assistance. See <a href="#ai-disclosure">AI disclosure</a>.</sub></p>
 
 ---
 
@@ -62,6 +63,9 @@ GitHub builds the plugin automatically (see **Actions**). To build it yourself y
 ```
 dotnet build Jellyfin.Plugin.RetroPlayers -c Release
 ```
+## AI disclosure
+
+This plugin was made with AI assistance. I designed and art-directed the players and tested everything myself; most of the code was written with Claude (Anthropic). There is no AI at runtime: no external requests, everything runs locally in your browser.
 
 ## License
 
