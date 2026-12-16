@@ -7,6 +7,15 @@
     "owner": "rudydakar",
     "category": "General",
     "imageUrl": "",
-    "versions": []
+    "versions": [
+      {
+        "version": "0.1.0.0",
+        "changelog": "First release.",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/rudydakar/jellyfin-retro-players/releases/download/v0.1.0.0/retro-players_0.1.0.0.zip",
+        "checksum": "59959a93e5fae15256b4387aab1adfe6",
+        "timestamp": "2026-12-16T00:49:34Z"
+      }
+    ]
   }
 ]
