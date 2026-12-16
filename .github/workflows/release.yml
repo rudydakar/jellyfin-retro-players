@@ -1,0 +1,69 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (four numbers, for example 0.1.0.0)'
+        required: true
+        default: '0.1.0.0'
+      changelog:
+        description: 'What changed'
+        required: true
+        default: 'First release.'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build
+        run: dotnet build Jellyfin.Plugin.RetroPlayers -c Release -o out -p:AssemblyVersion=${{ inputs.version }} -p:FileVersion=${{ inputs.version }}
+
+      - name: Zip
+        id: zip
+        run: |
+          name="retro-players_${{ inputs.version }}.zip"
+          (cd out && zip "../$name" Jellyfin.Plugin.RetroPlayers.dll)
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "md5=$(md5sum "$name" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ inputs.version }}" "${{ steps.zip.outputs.name }}" --title "v${{ inputs.version }}" --notes "${{ inputs.changelog }}"
+
+      - name: Add the version to manifest.json
+        env:
+          VERSION: ${{ inputs.version }}
+          CHANGELOG: ${{ inputs.changelog }}
+          MD5: ${{ steps.zip.outputs.md5 }}
+          URL: https://github.com/${{ github.repository }}/releases/download/v${{ inputs.version }}/${{ steps.zip.outputs.name }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, datetime
+          m = json.load(open('manifest.json'))
+          v = {
+            "version": os.environ["VERSION"],
+            "changelog": os.environ["CHANGELOG"],
+            "targetAbi": "10.10.0.0",
+            "sourceUrl": os.environ["URL"],
+            "checksum": os.environ["MD5"],
+            "timestamp": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+          }
+          m[0]["versions"] = [v] + [x for x in m[0]["versions"] if x["version"] != v["version"]]
+          json.dump(m, open('manifest.json', 'w'), indent=2)
+          EOF
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Release ${{ inputs.version }}"
+          git push
